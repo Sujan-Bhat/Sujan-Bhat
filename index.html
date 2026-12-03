@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sujan Bhat — Full-stack Developer">
+  <title>Sujan Bhat — About Me</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0d12;
+      --bg-elevated: #11151c;
+      --fg: #e4e8ed;
+      --fg-muted: #7a828c;
+      --accent: #00d4aa;
+      --accent-dim: #00b892;
+      --border: #1e2530;
+      --card: #141922;
+      --focus: #00d4aa;
+      --toast-bg: #1a1f2a;
+      --toast-fg: #e4e8ed;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8f9fa;
+        --bg-elevated: #ffffff;
+        --fg: #1a1d21;
+        --fg-muted: #5a626d;
+        --accent: #009678;
+        --accent-dim: #007a60;
+        --border: #e1e4e8;
+        --card: #ffffff;
+        --focus: #009678;
+        --toast-bg: #1a1d21;
+        --toast-fg: #f8f9fa;
+      }
+    }
+
+    [data-theme="light"] {
+      --bg: #f8f9fa;
+      --bg-elevated: #ffffff;
+      --fg: #1a1d21;
+      --fg-muted: #5a626d;
+      --accent: #009678;
+      --accent-dim: #007a60;
+      --border: #e1e4e8;
+      --card: #ffffff;
+      --focus: #009678;
+      --toast-bg: #1a1d21;
+      --toast-fg: #f8f9fa;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0a0d12;
+      --bg-elevated: #11151c;
+      --fg: #e4e8ed;
+      --fg-muted: #7a828c;
+      --accent: #00d4aa;
+      --accent-dim: #00b892;
+      --border: #1e2530;
+      --card: #141922;
+      --focus: #00d4aa;
+      --toast-bg: #1a1f2a;
+      --toast-fg: #e4e8ed;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    body {
+      font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: clamp(48px, 8vw, 80px) clamp(24px, 5vw, 48px);
+    }
+
+    /* Header with theme toggle */
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: clamp(40px, 6vw, 64px);
+      flex-wrap: wrap;
+    }
+
+    header {
+      text-align: left;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .name {
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--fg);
+      margin-bottom: 12px;
+    }
+
+    .role {
+      font-size: clamp(18px, 2.5vw, 22px);
+      font-weight: 400;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.1s ease;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      background: var(--bg-elevated);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .theme-toggle:active { transform: scale(0.95); }
+
+    .theme-toggle svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .theme-toggle .sun-icon { display: none; }
+    .theme-toggle .moon-icon { display: block; }
+
+    [data-theme="light"] .theme-toggle .sun-icon { display: block; }
+    [data-theme="light"] .theme-toggle .moon-icon { display: none; }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--border), var(--accent), var(--border));
+      margin: clamp(32px, 5vw, 48px) 0;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: clamp(40px, 6vw, 56px);
+    }
+
+    .section-title {
+      font-size: clamp(16px, 2vw, 18px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      margin-bottom: 20px;
+    }
+
+    /* About text */
+    .about-text {
+      font-size: clamp(16px, 2vw, 18px);
+      line-height: 1.75;
+      color: var(--fg);
+      max-width: 65ch;
+    }
+
+    .about-text p + p { margin-top: 16px; }
+
+    /* Links */
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--fg);
+      text-decoration: none;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.1s ease;
+    }
+
+    .link:hover {
+      border-color: var(--accent);
+      background: var(--bg-elevated);
+    }
+
+    .link:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .link:active { transform: scale(0.98); }
+
+    .link-icon {
+      display: inline-flex;
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+    }
+
+    .link.coming-soon {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .link.coming-soon:hover {
+      border-color: var(--border);
+      background: var(--card);
+    }
+
+    /* Email link with copy button */
+    .email-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      margin-left: 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--fg-muted);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.1s ease;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--bg-elevated);
+    }
+
+    .copy-btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .copy-btn:active { transform: scale(0.95); }
+
+    .copy-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .copy-btn .check-icon { display: none; }
+    .copy-btn.copied .copy-icon { display: none; }
+    .copy-btn.copied .check-icon { display: block; }
+    .copy-btn.copied { color: var(--accent); border-color: var(--accent); }
+
+    /* Stack */
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stack-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--fg);
+    }
+
+    .stack-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* Focus */
+    .focus-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .focus-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: border-color 0.2s ease;
+    }
+
+    .focus-item:hover { border-color: var(--accent); }
+
+    .focus-bullet {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    .focus-text {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--fg);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      padding-top: clamp(32px, 5vw, 48px);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .footer-text {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      color: var(--fg-muted);
+    }
+
+    .footer-text a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .footer-text a:hover { border-color: var(--accent); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 12px 18px;
+      background: var(--toast-bg);
+      color: var(--toast-fg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      z-index: 1000;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 480px) {
+      .links { flex-direction: column; }
+      .link { width: 100%; justify-content: center; }
+      .email-wrapper { width: 100%; }
+      .copy-btn { width: 36px; }
+      .header-row { flex-direction: column; align-items: flex-start; }
+      .theme-toggle { align-self: flex-end; }
+      .toast { left: 16px; right: 16px; bottom: 16px; }
+    }
+
+    /* Entrance animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header, section, footer {
+      animation: fadeUp 0.6s ease-out backwards;
+    }
+
+    header { animation-delay: 0ms; }
+    section:nth-of-type(1) { animation-delay: 80ms; }
+    section:nth-of-type(2) { animation-delay: 160ms; }
+    section:nth-of-type(3) { animation-delay: 240ms; }
+    section:nth-of-type(4) { animation-delay: 320ms; }
+    footer { animation-delay: 400ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      header, section, footer { animation: none; }
+      .toast { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="header-row">
+      <header>
+        <h1 class="name">Sujan Bhat</h1>
+        <p class="role">Full-stack Developer</p>
+      </header>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+
+    <hr class="divider" aria-hidden="true">
+
+    <section aria-labelledby="about-title">
+      <h2 id="about-title" class="section-title">About</h2>
+      <div class="about-text">
+        <p>I build scalable web applications and contribute to open source. Based in Bangalore, I work across the stack — from React and Next.js frontends to Node.js, FastAPI, and Django backends, with PostgreSQL and Docker/Kubernetes for infrastructure.</p>
+        <p>Currently focused on developer tooling and improving the ergonomics of full-stack workflows.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="links-title">
+      <h2 id="links-title" class="section-title">Links</h2>
+      <div class="links">
+        <a href="https://github.com/Sujan-Bhat" class="link" target="_blank" rel="noopener noreferrer">
+          <svg class="link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://www.linkedin.com/in/sujan-bhat/" class="link" target="_blank" rel="noopener noreferrer">
+          <svg class="link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <div class="email-wrapper">
+          <a href="mailto:ssnbhat2005@gmail.com" class="link">
+            <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Email</span>
+          </a>
+          <button class="copy-btn" id="copyEmail" aria-label="Copy email address" title="Copy email">
+            <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <svg class="check-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+        </div>
+        <a href="#" class="link coming-soon" id="portfolioLink" aria-disabled="true">
+          <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          <span>Portfolio</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="stack-title">
+      <h2 id="stack-title" class="section-title">Stack</h2>
+      <div class="stack">
+        <span class="stack-item"><span class="stack-dot" style="background:#f7df1e"></span>JavaScript</span>
+        <span class="stack-item"><span class="stack-dot" style="background:#3178c6"></span>TypeScript</span>
+        <span class="stack-item"><span class="stack-dot" style="background:#3776ab"></span>Python</span>
+        <span class="stack-item"><span class="stack-dot" style="background:#A8B9CC"></span>C</span>
+        <span class="stack-item"><span class="stack-dot" style="background:#00599C"></span>C++</span>
+        <span class="stack-item"><span class="stack-dot" style="background:#61dafb"></span>React</span>
+        <span class="stack-item"><span class="stack-dot" style="background:#000"></span>Next.js</span>
+        <span class="stack-item"><span class="stack-dot" style="background:#06b6d4"></span>Tailwind</span>
+        <span class="stack-item"><span class="stack-dot" style="background:#68a063"></span>Node.js</span>
+        <span class="stack-item"><span class="stack-dot" style="background:#009688"></span>FastAPI</span>
+        <span class="stack-item"><span class="stack-dot" style="background:#092e20"></span>Django</span>
+        <span class="stack-item"><span class="stack-dot" style="background:#336791"></span>PostgreSQL</span>
+        <span class="stack-item"><span class="stack-dot" style="background:#2496ed"></span>Docker</span>
+        <span class="stack-item"><span class="stack-dot" style="background:#326ce5"></span>Kubernetes</span>
+        <span class="stack-item"><span class="stack-dot" style="background:#f05032"></span>Git</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="focus-title">
+      <h2 id="focus-title" class="section-title">Current Focus</h2>
+      <div class="focus-list">
+        <div class="focus-item"><span class="focus-bullet" aria-hidden="true"></span><p class="focus-text">Building scalable web applications</p></div>
+        <div class="focus-item"><span class="focus-bullet" aria-hidden="true"></span><p class="focus-text">Contributing to open source</p></div>
+        <div class="focus-item"><span class="focus-bullet" aria-hidden="true"></span><p class="focus-text">Developer tooling & workflow ergonomics</p></div>
+      </div>
+    </section>
+
+    <footer>
+      <p class="footer-text">
+        Built with <a href="https://github.com/Sujan-Bhat" target="_blank" rel="noopener noreferrer">GitHub Pages</a> · Last updated <span id="date"></span>
+      </p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Set last updated date
+    document.getElementById('date').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const STORAGE_KEY = 'theme-preference';
+
+    function getInitialTheme() {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored) return stored;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    function applyTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      localStorage.setItem(STORAGE_KEY, theme);
+    }
+
+    // Initialize
+    applyTheme(getInitialTheme());
+
+    themeToggle.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    // Copy email
+    const copyBtn = document.getElementById('copyEmail');
+    const email = 'ssnbhat2005@gmail.com';
+    const toast = document.getElementById('toast');
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        copyBtn.classList.add('copied');
+        showToast('Email copied!');
+        setTimeout(() => copyBtn.classList.remove('copied'), 2000);
+      } catch (err) {
+        showToast('Failed to copy');
+      }
+    });
+
+    // Portfolio link placeholder
+    const portfolioLink = document.getElementById('portfolioLink');
+    portfolioLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      showToast('Portfolio coming soon!');
+    });
+  </script>
+</body>
+</html>
