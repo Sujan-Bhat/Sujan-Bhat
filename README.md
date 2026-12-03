@@ -41,8 +41,8 @@ Currently focused on **developer tooling** and improving the **ergonomics of ful
 ## 📊 GitHub Stats
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Sujan-Bhat&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" alt="GitHub Stats" height="165" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Sujan-Bhat&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" alt="Top Languages" height="165" />
+  <img src="https://github-readme-stats.vercel.app/api?username=Sujan-Bhat&show_icons=true&theme=tokyonight&hide_border=true&count_private=true&include_all_commits=true" alt="GitHub Stats" height="165" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Sujan-Bhat&layout=compact&theme=tokyonight&hide_border=true&langs_count=8&count_private=true" alt="Top Languages" height="165" />
 </p>
 
 ---
@@ -50,11 +50,11 @@ Currently focused on **developer tooling** and improving the **ergonomics of ful
 ## 📈 Contribution Graph
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Sujan-Bhat&theme=tokyonight&hide_border=true&area=true" alt="Contribution Graph" />
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Sujan-Bhat&theme=tokyonight&hide_border=true&area=true&custom_title=Contribution%20Graph" alt="Contribution Graph" />
 </p>
 
 ---
 
 <p align="center">
-  <sub>Last updated: <script>document.write(new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }))</script> · Built with GitHub Readme Generator</sub>
+  <sub>Last updated: November 2026 · Built with GitHub Readme Generator</sub>
 </p>
