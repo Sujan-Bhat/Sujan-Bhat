@@ -6,7 +6,7 @@
 
 ## About
 
-I build scalable web applications and contribute to open source. Based in Bangalore, I work across the stack — from React and Next.js frontends to Node.js, FastAPI, and Django backends, with PostgreSQL and Docker/Kubernetes for infrastructure.
+I build scalable web applications and contribute to open source. Based in Bangalore, I work across the stack — from React and Next.js frontends to Node.js, and Django backends, with PostgreSQL and Docker/Kubernetes for infrastructure.
 
 Currently focused on developer tooling and improving the ergonomics of full-stack workflows.
 
@@ -24,16 +24,16 @@ Currently focused on developer tooling and improving the ergonomics of full-stac
 ## Stack
 
 **Languages**  
-`JavaScript` `TypeScript` `Python` `C` `C++`
+`C` `C++` `JavaScript` `TypeScript` `Python` 
 
 **Frontend**  
 `React` `Next.js` `Tailwind CSS`
 
 **Backend**  
-`Node.js` `FastAPI` `Django` `PostgreSQL`
+`Node.js` `Django` `PostgreSQL` `MongoDB`
 
 **Tools**  
-`Docker` `Kubernetes` `Git` `VS Code`
+`Docker` `Kubernetes` `Git`
 
 ---
 
